@@ -47,17 +47,17 @@ Route::middleware('auth:sanctum')->group(function () {
         // Rooms (Kamar)
         Route::apiResource('properties.rooms', RoomController::class)->shallow();
         Route::post('rooms/{room}', [RoomController::class, 'update']); // file upload support
-        
+
         // Reviews (Ulasan)
         Route::get('properties/{property}/reviews', [ReviewController::class, 'index']);
-        
+
         // Bookings (Reservasi & Verifikasi)
         Route::get('bookings/pending', [BookingController::class, 'pending']);
         Route::get('bookings/completed', [BookingController::class, 'completed']);
         Route::get('bookings/{booking}', [BookingController::class, 'show']);
         Route::post('bookings/{booking}/verify', [BookingController::class, 'verifyPayment']);
         Route::post('bookings/{booking}/reject', [BookingController::class, 'rejectPayment']);
-        
+
         // Profile & Bank Info (Profil & Rekening)
         Route::get('profile', [ProfileController::class, 'show']);
         Route::put('profile', [ProfileController::class, 'update']);
@@ -88,6 +88,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('bookings', [TouristBookingController::class, 'store']);
         Route::get('bookings/{id}', [TouristBookingController::class, 'show']);
         Route::post('bookings/{id}/pay', [TouristBookingController::class, 'pay']);
+        Route::post('bookings/{id}/cancel', [TouristBookingController::class, 'cancel']);
 
         // Ulasan setelah reservasi selesai
         Route::post('bookings/{bookingId}/review', [TouristReviewController::class, 'store']);

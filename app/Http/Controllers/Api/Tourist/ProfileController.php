@@ -23,6 +23,7 @@ class ProfileController extends Controller
             'nama_lengkap' => 'sometimes|string|max:255',
             'no_telepon'   => 'sometimes|string|max:20',
             'kota_asal'    => 'sometimes|string|max:100',
+            'nik_ktp'      => 'sometimes|string|max:20',
             'foto_profil'  => 'sometimes|file|mimes:jpg,jpeg,png|max:5120',
         ]);
 
@@ -31,7 +32,7 @@ class ProfileController extends Controller
             return response()->json(['message' => 'Profil wisatawan tidak ditemukan.'], 404);
         }
 
-        $data = $request->only(['nama_lengkap', 'no_telepon', 'kota_asal']);
+        $data = $request->only(['nama_lengkap', 'no_telepon', 'kota_asal', 'nik_ktp']);
 
         if ($request->hasFile('foto_profil')) {
             $data['foto_profil'] = $request->file('foto_profil')->store('profil', 'public');

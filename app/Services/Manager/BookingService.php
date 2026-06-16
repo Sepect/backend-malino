@@ -10,6 +10,8 @@ class BookingService
 {
     public function getPendingBookings($managerId)
     {
+        $this->autoCancelExpiredBookings();
+
         return Booking::whereHas('room.property', function ($query) use ($managerId) {
                 $query->where('id_pengelola', $managerId);
             })
@@ -21,6 +23,8 @@ class BookingService
 
     public function getCompletedBookings($managerId)
     {
+        $this->autoCancelExpiredBookings();
+
         return Booking::whereHas('room.property', function ($query) use ($managerId) {
                 $query->where('id_pengelola', $managerId);
             })
@@ -32,6 +36,8 @@ class BookingService
 
     public function getBookingById($bookingId, $managerId)
     {
+        $this->autoCancelExpiredBookings();
+
         return Booking::whereHas('room.property', function ($query) use ($managerId) {
                 $query->where('id_pengelola', $managerId);
             })
@@ -123,5 +129,12 @@ class BookingService
             'property_breakdown' => $propertyBreakdown,
             'recent_transactions' => $recentTransactions
         ];
+    }
+
+    private function autoCancelExpiredBookings()
+    {
+        Booking::where('status_reservasi', 'menunggu_pembayaran')
+            ->where('created_at', '<', now()->subHour())
+            ->update(['status_reservasi' => 'dibatalkan']);
     }
 }
